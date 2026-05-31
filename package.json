@@ -1,0 +1,12 @@
+{
+  "name": "gkld-scraper",
+  "version": "1.0.0",
+  "description": "公考雷达 - 广东地区每日招聘信息搜集工具",
+  "main": "scraper.js",
+  "scripts": {
+    "start": "node scraper.js"
+  },
+  "dependencies": {
+    "playwright": "^1.40.0"
+  }
+}
