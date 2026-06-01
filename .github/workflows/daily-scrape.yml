@@ -14,6 +14,7 @@ permissions:
 jobs:
   scrape-and-deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: 检出代码
@@ -24,6 +25,20 @@ jobs:
         with:
           node-version: '20'
 
+      - name: 缓存 npm 依赖
+        uses: actions/cache@v3
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: npm-${{ runner.os }}-
+
+      - name: 缓存 Playwright 浏览器
+        uses: actions/cache@v3
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: playwright-${{ runner.os }}-
+
       - name: 安装依赖
         run: npm ci
 
@@ -32,6 +47,7 @@ jobs:
 
       - name: 运行爬虫
         run: node scraper.js
+        timeout-minutes: 5
 
       - name: 部署到 GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
